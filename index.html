@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Clinicox - Integrative Health Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'med-ice': '#EBF9FF',
+              'med-teal': '#60F4E8',
+              'med-aqua': '#9BF5FF',
+              'deep-teal': '#064D47',
+              'col-primary': '#4FA3D1',
+              'col-deep': '#006064',
+            },
+            keyframes: {
+              shimmer: {
+                '0%': { transform: 'translateX(-100%)' },
+                '100%': { transform: 'translateX(100%)' },
+              },
+              pour: {
+                '0%': { height: 0, opacity: 0, top: '-50px' },
+                '30%': { height: '50vh', opacity: 1, top: 0 },
+                '80%': { height: '50vh', opacity: 1, top: 0 },
+                '100%': { height: 0, opacity: 0, top: '50vh' },
+              },
+              'pulse-glow': {
+                '0%, 100%': { boxShadow: '0 0 10px #4FA3D1, 0 0 20px #006064' },
+                '50%': { boxShadow: '0 0 20px #4FA3D1, 0 0 40px #006064' },
+              },
+              'scan-line': {
+                '0%': { top: '0%', opacity: 0 },
+                '10%': { opacity: 1 },
+                '90%': { opacity: 1 },
+                '100%': { top: '100%', opacity: 0 },
+              },
+              wave: {
+                '0%': { transform: 'translateX(0)' },
+                '100%': { transform: 'translateX(-50%)' },
+              },
+              'spin-slow': {
+                from: { transform: 'rotate(0deg)' },
+                to: { transform: 'rotate(360deg)' },
+              },
+              'spin-reverse': {
+                from: { transform: 'rotate(360deg)' },
+                to: { transform: 'rotate(0deg)' },
+              },
+              'grid-move': {
+                '0%': { transform: 'translateY(0)' },
+                '100%': { transform: 'translateY(50px)' },
+              },
+              rotation: {
+                from: { transform: 'rotateX(0deg)' },
+                to: { transform: 'rotateX(359deg)' },
+              },
+              'flow-line': {
+                to: { strokeDashoffset: -20 },
+              },
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-20px)' },
+              },
+              'pulse-ring': {
+                '0%': { transform: 'scale(0.8)', opacity: 0.5 },
+                '100%': { transform: 'scale(2)', opacity: 0 },
+              }
+            },
+            animation: {
+              shimmer: 'shimmer 4s linear infinite',
+              pour: 'pour 2.5s ease-in-out infinite',
+              'grid-move': 'grid-move 3s linear infinite',
+              rotation: 'rotation 4s linear infinite',
+              'flow-line': 'flow-line 1s linear infinite',
+              float: 'float 6s ease-in-out infinite',
+              'pulse-ring': 'pulse-ring 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            }
+          },
+        },
+      }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        /* Existing Variables */
+        --bg-main: #F0F2F5; 
+        --bg-card: #FFFFFF;
+        --bg-input: #F8FAFC;
+        --text-main: #1E293B;
+        --text-muted: #64748B;
+        --col-primary: #4FA3D1;
+        --col-primary-dim: #E0F2FE;
+        --col-secondary: #88B088;
+        --col-warm: #E6B094;
+        --col-deep: #006064;
+        --border-color: #E2E8F0;
+        --sidebar-bg: #FFFFFF;
+        --sidebar-text: #1E293B;
+      }
+
+      [data-theme='dark'] {
+        --bg-main: #111827;
+        --bg-card: #1F2937;
+        --bg-input: #111827;
+        --text-main: #F3F4F6;
+        --text-muted: #9CA3AF;
+        --col-primary: #38BDF8;
+        --col-primary-dim: rgba(56, 189, 248, 0.15);
+        --col-secondary: #81C784;
+        --col-warm: #FDBA74;
+        --col-deep: #2DD4BF;
+        --border-color: #374151;
+        --sidebar-bg: #1F2937;
+        --sidebar-text: #F3F4F6;
+      }
+
+      body {
+        background-color: var(--bg-main);
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+        /* Global CSS from provided code */
+        background: var(--bg-main);
+        transition: background-color 0.3s ease, color 0.3s ease;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Glass Card - Theme Aware */
+      .glass {
+        background: rgba(255,255,255,0.55);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(160, 240, 255, 0.08);
+        transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      [data-theme='dark'] .glass {
+        background: rgba(31, 41, 55, 0.6);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      /* Subtle Inner Glow */
+      .hero-glow {
+        box-shadow: 0 10px 40px rgba(96,244,232,0.06), inset 0 1px 0 rgba(255,255,255,0.6);
+      }
+
+      [data-theme='dark'] .hero-glow {
+        box-shadow: 0 10px 40px rgba(45, 212, 191, 0.1), inset 0 1px 0 rgba(255,255,255,0.1);
+      }
+
+      /* Gradient Text */
+      .gradient-text {
+        background: linear-gradient(90deg, var(--col-deep), var(--col-primary) 60%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      /* Magnetic Hover */
+      .btn-magnetic {
+        transition: all .22s cubic-bezier(.2,.9,.2,1);
+        transform-origin: center center;
+      }
+      .btn-magnetic:hover { transform: translateY(-4px) scale(1.01); box-shadow: 0 8px 30px rgba(96,244,232,0.12) }
+      
+      /* Scrollbar */
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background-color: var(--border-color);
+        border-radius: 20px;
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "d3": "https://aistudiocdn.com/d3@^7.9.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.0",
+    "framer-motion": "https://aistudiocdn.com/framer-motion@^11.0.0",
+    "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+    "gsap": "https://unpkg.com/gsap@3.12.5/index.js",
+    "gsap/dist/ScrollTrigger": "https://unpkg.com/gsap@3.12.5/ScrollTrigger.js",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "gsap/": "https://aistudiocdn.com/gsap@^3.13.0/"
+  }
+}
+</script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
